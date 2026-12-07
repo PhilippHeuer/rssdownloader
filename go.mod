@@ -6,7 +6,7 @@ toolchain go1.27.4
 
 require (
 	github.com/mattn/go-colorable v0.1.16
-	github.com/mmcdole/gofeed v1.6.0
+	github.com/mmcdole/gofeed v1.7.0
 	github.com/rs/zerolog v1.35.1
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1

@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 )
 
 func RenderTemplate(template string, item *gofeed.Item) string {

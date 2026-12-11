@@ -43,19 +43,20 @@ func DownloadFeed(feedConfig config.Feed, timeout *int64, userAgent *string) err
 		log.Trace().
 			Bool("matches", filter.Matches(item.Title)).
 			Str("item", item.Title).
-			Time("published_at", *item.PublishedParsed).
+			Time("published_at", item.Published).
 			Time("state_last_download_at", state.FeedState[feedConfig.Name].FetchedAt).
 			Msg("processing item")
 
-		if filter.Matches(item.Title) && item.PublishedParsed.After(state.FeedState[feedConfig.Name].FetchedAt) {
-			filename := RenderTemplate(feedConfig.Template, item)
+		if filter.Matches(item.Title) && item.Published.After(state.FeedState[feedConfig.Name].FetchedAt) {
+			filename := RenderTemplate(feedConfig.Template, &item)
 			log.Info().Str("item", item.Title).Str("filename", filename).Msg("downloading item")
 			if dlErr := DownloadFile(item.Link, filepath.Join(feedConfig.OutputDir, filename), timeout); dlErr != nil {
 				log.Error().Err(dlErr).Str("item", item.Title).Msg("failed to download item")
 			}
 
-			if item.PublishedParsed.After(*newestItem) {
-				newestItem = item.PublishedParsed
+			if item.Published.After(*newestItem) {
+				published := item.Published
+				newestItem = &published
 			}
 		}
 	}

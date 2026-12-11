@@ -33,11 +33,19 @@ func ParseFeed(url string, timeoutSeconds *int64, userAgentOverride *string) (*g
 	client := newClient(timeoutSeconds)
 	ua := newUserAgent(userAgentOverride)
 
-	fp := gofeed.NewParser()
-	fp.UserAgent = ua
-	fp.Client = client
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create request for %s: %w", url, err)
+	}
+	req.Header.Set("User-Agent", ua)
 
-	feed, err := fp.ParseURL(url)
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("failed to fetch feed at %s: %w", url, err)
+	}
+	defer resp.Body.Close()
+
+	feed, err := gofeed.ParseResponse(resp)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse feed at %s: %w", url, err)
 	}

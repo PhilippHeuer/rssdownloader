@@ -7,8 +7,8 @@ github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWE
 github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
 github.com/mmcdole/gofeed/v2 v2.0.1 h1:meDLCpiuwo3Y/NPyRIHcwmynJ7xBT8w9XpzpIttCkOQ=
 github.com/mmcdole/gofeed/v2 v2.0.1/go.mod h1:50OR4bwSWl4S9vn4uNdGGx8hhCnCax72cI7NxYBScEM=
-github.com/rs/zerolog v1.35.1 h1:m7xQeoiLIiV0BCEY4Hs+j2NG4Gp2o2KPKmhnnLiazKI=
-github.com/rs/zerolog v1.35.1/go.mod h1:EjML9kdfa/RMA7h/6z6pYmq1ykOuA8/mjWaEvGI+jcw=
+github.com/rs/zerolog v1.36.0 h1:4OQzx/eA7s2Hs+SNsbCd5U6eNg5fwVlrwHi+ZiA7em0=
+github.com/rs/zerolog v1.36.0/go.mod h1:A+pRoL/FwFbseR41UwVoSqLnp7uTKLdJlgMcGtHQI3U=
 github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
 github.com/spf13/cobra v1.10.2 h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=
 github.com/spf13/cobra v1.10.2/go.mod h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiTUUS4=
